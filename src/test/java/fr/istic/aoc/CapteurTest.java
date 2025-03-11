@@ -86,3 +86,66 @@ public class CapteurTest {
         // Vérification du respect des règles de diffusion atomique
         assertTrue(Utilities.checkAtomicDiffusion(valeursObservees), "Test échoué pour la diffusion atomique");
     }
+
+    /**
+     * Teste l'algorithme de diffusion séquentielle.
+     * Vérifie que les valeurs observées suivent les règles de diffusion séquentielle.
+     *
+     * @throws InterruptedException En cas d'interruption pendant l'attente.
+     */
+    @Test
+    void testDiffusionSequentielle() throws InterruptedException {
+        // Instanciation et configuration de l'algorithme de diffusion séquentielle
+        AlgoDiffusion sequentielle = new DiffusionSequentielle();
+        capteur = new CapteurImpl(Arrays.asList(sequentielle), new ArrayList<>());
+        sequentielle.configure(capteur);
+ 
+        // Lancement du tick périodique
+        scheduler.scheduleAtFixedRate(() -> capteur.tick(), 0, 100, TimeUnit.MILLISECONDS);
+ 
+        // Attente pour que la diffusion ait lieu
+        Thread.sleep(500);
+ 
+        // Arrêt du scheduler
+        scheduler.shutdownNow();
+        scheduler.awaitTermination(1, TimeUnit.SECONDS);
+ 
+        // Récupération des valeurs observées
+        List<List<Integer>> valeursObservees = Utilities.collectObservedValues(capteur);
+ 
+        // Vérification du respect des règles de diffusion séquentielle
+        assertTrue(Utilities.checkSequentialDiffusion(valeursObservees), "Test échoué pour la diffusion séquentielle");
+    }
+ 
+    /**
+     * Teste l'algorithme de diffusion époque.
+     * Vérifie que les valeurs observées suivent les règles de diffusion époque.
+     *
+     * @throws InterruptedException En cas d'interruption pendant l'attente.
+     */
+    @Test
+    void testDiffusionEpoque() throws InterruptedException {
+        // Instanciation et configuration de l'algorithme de diffusion époque
+        AlgoDiffusion epoque = new DiffusionEpoque();
+        capteur = new CapteurImpl(Arrays.asList(epoque), new ArrayList<>());
+        epoque.configure(capteur);
+ 
+        // Lancement du tick périodique
+        scheduler.scheduleAtFixedRate(() -> capteur.tick(), 0, 100, TimeUnit.MILLISECONDS);
+ 
+        // Attente pour que la diffusion ait lieu
+        Thread.sleep(500);
+ 
+        // Arrêt du scheduler
+        scheduler.shutdownNow();
+        scheduler.awaitTermination(1, TimeUnit.SECONDS);
+ 
+        // Récupération des valeurs observées
+        List<List<Integer>> valeursObservees = Utilities.collectObservedValues(capteur);
+ 
+        // Vérification du respect des règles de diffusion époque
+        assertFalse(Utilities.checkEpoqueDiffusion(valeursObservees), "Test échoué pour la diffusion époque");
+    }
+
+
+}
