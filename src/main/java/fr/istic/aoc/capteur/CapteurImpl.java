@@ -79,7 +79,7 @@ public class CapteurImpl implements Capteur {
      * @return La valeur du compteur.
      */
     @Override
-    public Integer getValue() {
+    public Integer getValue(ObservateurDeCapteurAsync observateurAsync) {
         return this.compteur;
     }
 

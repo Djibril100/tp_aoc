@@ -2,7 +2,7 @@ package fr.istic.aoc.strategy;
 
 import java.util.Iterator;
 import fr.istic.aoc.capteur.Capteur;
-import fr.istic.aoc.capteur.ObserveurDeCapteurAsync;
+import fr.istic.aoc.capteur.ObservateurDeCapteurAsync;
 
 /**
  * Implémentation de l'algorithme de diffusion séquentielle.
@@ -34,7 +34,7 @@ public class DiffusionSequentielle implements AlgoDiffusion {
         
         // S'il n'y a pas de lecture en cours, alors on transmet la valeur
         if (capteur.getPendingNotifications() < 1) {
-            Iterator<ObserveurDeCapteurAsync> iteratorCanaux = this.capteur.iterator();
+            Iterator<ObservateurDeCapteurAsync> iteratorCanaux = this.capteur.iterator();
             
             while (iteratorCanaux.hasNext()) {
                 iteratorCanaux.next().update(capteur);

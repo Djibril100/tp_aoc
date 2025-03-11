@@ -61,7 +61,7 @@ public class Canal implements CapteurAsync, ObservateurDeCapteurAsync {
      */
     @Override
     public Future<Integer> update(Capteur capteur) {
-        this.compteurCopy = capteur.getValue();
+        this.compteurCopy = capteur.getValue(this);
         scheduler.schedule(new Update(afficheur), random.nextInt(250), TimeUnit.MILLISECONDS);
         return null;
     }

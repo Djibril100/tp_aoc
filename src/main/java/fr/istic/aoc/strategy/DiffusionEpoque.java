@@ -2,7 +2,7 @@ package fr.istic.aoc.strategy;
 
 import java.util.Iterator;
 import fr.istic.aoc.capteur.Capteur;
-import fr.istic.aoc.capteur.ObserveurDeCapteurAsync;
+import fr.istic.aoc.capteur.ObservateurDeCapteurAsync;
 
 /**
  * Implémentation de l'algorithme de diffusion par époque.
@@ -33,7 +33,7 @@ public class DiffusionEpoque implements AlgoDiffusion {
     public void execute() {
         
         // Aucune contrainte d'attente sur le capteur ou l'afficheur
-        Iterator<ObserveurDeCapteurAsync> iteratorCanaux = this.capteur.iterator();
+        Iterator<ObservateurDeCapteurAsync> iteratorCanaux = this.capteur.iterator();
         
         while (iteratorCanaux.hasNext()) {
             iteratorCanaux.next().update(capteur);

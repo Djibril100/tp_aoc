@@ -1,0 +1,14 @@
+fr\istic\aoc\afficheur\Afficheur.class
+fr\istic\aoc\strategy\AlgoDiffusion.class
+fr\istic\aoc\strategy\DiffusionAtomique.class
+fr\istic\aoc\capteur\CapteurAsync.class
+fr\istic\aoc\utils\Utilities.class
+fr\istic\aoc\MI\Update.class
+fr\istic\aoc\strategy\DiffusionSequentielle.class
+fr\istic\aoc\MI\GetValue.class
+fr\istic\aoc\capteur\Capteur.class
+fr\istic\aoc\capteur\ObservateurDeCapteur.class
+fr\istic\aoc\proxy\Canal.class
+fr\istic\aoc\capteur\ObservateurDeCapteurAsync.class
+fr\istic\aoc\strategy\DiffusionEpoque.class
+fr\istic\aoc\capteur\CapteurImpl.class

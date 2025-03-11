@@ -22,7 +22,9 @@ public interface Capteur {
     /**
      * @return the current value of capteur
      * */
-    Integer getValue();
+    Integer getValue(ObservateurDeCapteurAsync observateur);
+
+
 
     /**
      * mutator on capteur value

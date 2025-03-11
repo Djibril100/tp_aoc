@@ -2,7 +2,7 @@ package fr.istic.aoc.strategy;
 
 import java.util.Iterator;
 import fr.istic.aoc.capteur.Capteur;
-import fr.istic.aoc.capteur.ObserveurDeCapteurAsync;
+import fr.istic.aoc.capteur.ObservateurDeCapteurAsync;
 
 /**
  * Implémentation de l'algorithme de diffusion atomique.
@@ -36,7 +36,7 @@ public class DiffusionAtomique implements AlgoDiffusion {
         // Si un observer est bloqué, tout le système attendra
         while (!this.capteur.isLock()) {
             this.capteur.lock();
-            Iterator<ObserveurDeCapteurAsync> iteratorCanaux = this.capteur.iterator();
+            Iterator<ObservateurDeCapteurAsync> iteratorCanaux = this.capteur.iterator();
             
             while (iteratorCanaux.hasNext()) {
                 iteratorCanaux.next().update(capteur);
