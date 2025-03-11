@@ -8,6 +8,7 @@ import java.util.concurrent.ExecutionException;
 
 import fr.istic.aoc.capteur.CapteurAsync;
 import fr.istic.aoc.capteur.CapteurImpl;
+import fr.istic.aoc.capteur.ObservateurDeCapteur;
 import fr.istic.aoc.strategy.DiffusionEpoque;
 
 /**
@@ -15,7 +16,7 @@ import fr.istic.aoc.strategy.DiffusionEpoque;
  * Cet afficheur est capable de recevoir et d'afficher les valeurs diffusées
  * par le capteur en fonction de l'algorithme de diffusion utilisé.
  */
-public class Afficheur implements ObserveurDeCapteur {
+public class Afficheur implements ObservateurDeCapteur {
 
     private Set<String> set;
     private CapteurAsync canal;

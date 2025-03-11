@@ -1,93 +1,37 @@
-package fr.istic.aoc;
+package fr.istic.aoc.mi;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import java.util.concurrent.Callable;
 
-import fr.istic.aoc.capteur.CapteurImpl;
-import fr.istic.aoc.strategy.AlgoDiffusion;
-import fr.istic.aoc.strategy.DiffusionAtomique;
-import fr.istic.aoc.strategy.DiffusionEpoque;
-import fr.istic.aoc.strategy.DiffusionSequentielle;
-import fr.istic.aoc.utils.Utilities;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.TimeUnit;
-
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import fr.istic.aoc.afficheur.Afficheur;
+import fr.istic.aoc.capteur.ObservateurDeCapteur;
 
 /**
- * Classe de test pour la classe {@link CapteurImpl}.
- * Elle permet de vérifier le bon fonctionnement des différents algorithmes de diffusion.
+ * Classe représentant une tâche asynchrone permettant de mettre à jour un afficheur
+ * en récupérant la valeur de son capteur associé.
  */
-public class CapteurTest {
+public class Update implements Callable<Void> {
+
+    /** L'afficheur observateur qui sera mis à jour. */
+    private ObservateurDeCapteur afficheur;
 
     /**
-     * Service d'exécution planifiée pour simuler les mises à jour du capteur.
-     */
-    private ScheduledExecutorService scheduler;
-
-    /**
-     * Instance du capteur utilisé pour les tests.
-     */
-    private CapteurImpl capteur;
-
-    /**
-     * Initialise les ressources avant chaque test.
-     * Configure le capteur et son service de diffusion.
-     */
-    @BeforeEach
-    void setUp() {
-        // Initialisation du scheduler
-        scheduler = Executors.newScheduledThreadPool(1);
-
-        // Initialisation du Capteur avec un service de diffusion
-        capteur = new CapteurImpl(new ArrayList<>(), new ArrayList<>());
-        this.capteur.createDiffusionService(scheduler, 2);
-    }
-
-    /**
-     * Nettoie les ressources après chaque test.
-     * Arrête le scheduler pour éviter les fuites de threads.
-     */
-    @AfterEach
-    void tearDown() {
-        if (scheduler != null) {
-            scheduler.shutdownNow();
-        }
-    }
-
-    /**
-     * Teste l'algorithme de diffusion atomique.
-     * Vérifie que les valeurs observées suivent les règles de diffusion atomique.
+     * Constructeur de la classe Update.
      *
-     * @throws InterruptedException En cas d'interruption pendant l'attente.
+     * @param afficheCapteur L'afficheur qui doit être mis à jour.
      */
-    @Test
-    void testDiffusionAtomique() throws InterruptedException {
-        // Instanciation et configuration de l'algorithme de diffusion atomique
-        AlgoDiffusion atomique = new DiffusionAtomique();
-        capteur = new CapteurImpl(Arrays.asList(atomique), new ArrayList<>());
-        atomique.configure(capteur);
+    public Update(ObservateurDeCapteur afficheCapteur) {
+        this.afficheur = afficheCapteur;
+    }
 
-        // Lancement du tick périodique
-        scheduler.scheduleAtFixedRate(() -> capteur.tick(), 0, 100, TimeUnit.MILLISECONDS);
-
-        // Attente pour que la diffusion ait lieu
-        Thread.sleep(500);
-
-        // Arrêt du scheduler
-        scheduler.shutdownNow();
-        scheduler.awaitTermination(1, TimeUnit.SECONDS);
-
-        // Récupération des valeurs observées
-        List<List<Integer>> valeursObservees = Utilities.collectObservedValues(capteur);
-
-        // Vérification du respect des règles de diffusion atomique
-        assertTrue(Utilities.checkAtomicDiffusion(valeursObservees), "Test échoué pour la diffusion atomique");
+    /**
+     * Exécute la mise à jour de l'afficheur en récupérant la valeur actuelle du capteur.
+     *
+     * @return Toujours null, car cette tâche n'a pas de valeur de retour.
+     * @throws Exception En cas d'erreur lors de l'exécution.
+     */
+    @Override
+    public Void call() throws Exception {
+        afficheur.update(((Afficheur) afficheur).getCanal());
+        return null;
     }
 }

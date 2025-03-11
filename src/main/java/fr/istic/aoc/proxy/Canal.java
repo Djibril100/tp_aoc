@@ -9,21 +9,21 @@ import java.util.concurrent.TimeUnit;
 
 import fr.istic.aoc.capteur.Capteur;
 import fr.istic.aoc.capteur.CapteurAsync;
-import fr.istic.aoc.capteur.ObserveurDeCapteur;
-import fr.istic.aoc.capteur.ObserveurDeCapteurAsync;
-import fr.istic.aoc.MI.*;
+import fr.istic.aoc.capteur.ObservateurDeCapteur;
+import fr.istic.aoc.capteur.ObservateurDeCapteurAsync;
+import fr.istic.aoc.mi.*;
 
 /**
  * Représente un canal de communication asynchrone entre un capteur et un afficheur.
  * Il permet de relayer les mises à jour du capteur vers l'afficheur avec un délai aléatoire.
  */
-public class Canal implements CapteurAsync, ObserveurDeCapteurAsync {
+public class Canal implements CapteurAsync, ObservateurDeCapteurAsync {
     
     /** Planificateur pour l'exécution différée des mises à jour. */
     private ScheduledExecutorService scheduler;
     
     /** Afficheur associé au canal. */
-    private ObserveurDeCapteur afficheur;
+    private ObservateurDeCapteur afficheur;
     
     /** Capteur source des données. */
     private Capteur capteur;
@@ -40,7 +40,7 @@ public class Canal implements CapteurAsync, ObserveurDeCapteurAsync {
      * @param scheduler Planificateur des tâches asynchrones
      * @param afficheur Afficheur associé au canal
      */
-    public Canal(ScheduledExecutorService scheduler, ObserveurDeCapteur afficheur) {
+    public Canal(ScheduledExecutorService scheduler, ObservateurDeCapteur afficheur) {
         this.scheduler = scheduler;
         this.afficheur = afficheur;
         this.afficheur.setCapteur(this);
@@ -73,7 +73,7 @@ public class Canal implements CapteurAsync, ObserveurDeCapteurAsync {
      */
     @Override
     public Future<Integer> getValue() {
-        return scheduler.schedule(new GetValue(this), random.nextInt(1), TimeUnit.MILLISECONDS);
+        return scheduler.schedule(new fr.istic.aoc.MI.GetValue(this), random.nextInt(1), TimeUnit.MILLISECONDS);
     }
     
     /**
@@ -112,7 +112,7 @@ public class Canal implements CapteurAsync, ObserveurDeCapteurAsync {
      * @return L'afficheur actuel
      */
     @Override
-    public ObserveurDeCapteur getAfficheur() {
+    public ObservateurDeCapteur getAfficheur() {
         return this.afficheur;
     }
 }

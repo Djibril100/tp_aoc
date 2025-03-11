@@ -7,7 +7,7 @@ import java.util.concurrent.Future;
  * Les implémentations de cette interface permettent de recevoir des mises à jour
  * de manière asynchrone lorsqu'un capteur change d'état.
  */
-public interface ObserveurDeCapteurAsync {
+public interface ObservateurDeCapteurAsync {
 
     /**
      * Méthode utilisée par le capteur pour notifier l'observateur de manière asynchrone.
@@ -29,5 +29,5 @@ public interface ObserveurDeCapteurAsync {
      *
      * @return L'afficheur correspondant à cet observateur asynchrone.
      */
-    ObserveurDeCapteur getAfficheur();
+    ObservateurDeCapteur getAfficheur();
 }

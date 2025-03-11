@@ -11,13 +11,13 @@ public interface Capteur {
      * attach an observer to this
      * @param observeur
      * */
-    void attach(ObserveurDeCapteurAsync observeur);
+    void attach(ObservateurDeCapteurAsync observeur);
 
     /**
      * remove an observer to this
      * @param observeur
      * */
-    void dettach(ObserveurDeCapteurAsync observeur);
+    void dettach(ObservateurDeCapteurAsync observeur);
 
     /**
      * @return the current value of capteur
@@ -47,9 +47,9 @@ public interface Capteur {
     /**
      * @return iterator on canal observer linked to this capteur
      * */
-    Iterator<ObserveurDeCapteurAsync> iterator();
+    Iterator<ObservateurDeCapteurAsync> iterator();
 
-    List<ObserveurDeCapteurAsync> getCanaux();
+    List<ObservateurDeCapteurAsync> getCanaux();
 
     /**
      * submit notification to canal for displaying value on Afficheur
@@ -59,7 +59,7 @@ public interface Capteur {
     /**
      * update number of pending notifications
      * */
-    void readValue(ObserveurDeCapteur afficheur);
+    void readValue(ObservateurDeCapteur afficheur);
 
     /**
      * @return current numbers of pending notifications

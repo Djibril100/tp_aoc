@@ -19,7 +19,7 @@ import fr.istic.aoc.strategy.DiffusionAtomique;
 public class CapteurImpl implements Capteur {
 
     private List<AlgoDiffusion> diffusions;
-    private Set<ObserveurDeCapteurAsync> canaux;
+    private Set<ObservateurDeCapteurAsync> canaux;
     private int compteur;
     private boolean lock;
     private int pendingReading;
@@ -51,7 +51,7 @@ public class CapteurImpl implements Capteur {
      * @throws NullPointerException si le canal est null.
      */
     @Override
-    public void attach(ObserveurDeCapteurAsync canal) throws NullPointerException {
+    public void attach(ObservateurDeCapteurAsync canal) throws NullPointerException {
         if (canal == null) {
             throw new NullPointerException("Le canal ne doit pas être null");
         }
@@ -65,7 +65,7 @@ public class CapteurImpl implements Capteur {
      * @param canal Le canal à détacher.
      */
     @Override
-    public void dettach(ObserveurDeCapteurAsync canal) {
+    public void dettach(ObservateurDeCapteurAsync canal) {
         if (canal == null) {
             throw new NullPointerException("Le canal ne doit pas être null");
         }
@@ -124,7 +124,7 @@ public class CapteurImpl implements Capteur {
      * @return Un itérateur sur les canaux.
      */
     @Override
-    public Iterator<ObserveurDeCapteurAsync> iterator() {
+    public Iterator<ObservateurDeCapteurAsync> iterator() {
         return this.canaux.iterator();
     }
 
@@ -134,7 +134,7 @@ public class CapteurImpl implements Capteur {
      * @return Une liste contenant les canaux.
      */
     @Override
-    public List<ObserveurDeCapteurAsync> getCanaux() {
+    public List<ObservateurDeCapteurAsync> getCanaux() {
         return new ArrayList<>(canaux);
     }
 
@@ -153,7 +153,7 @@ public class CapteurImpl implements Capteur {
      * @param afficheur L'afficheur qui a lu la valeur.
      */
     @Override
-    public void readValue(ObserveurDeCapteur afficheur) {
+    public void readValue(ObservateurDeCapteur afficheur) {
         if (this.pendingReading > 0) {
             this.pendingReading--;
         }
