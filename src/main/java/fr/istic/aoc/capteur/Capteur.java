@@ -1,4 +1,4 @@
-package org.example.capteur;
+package fr.istic.aoc.capteur;
 
 public interface Capteur {
 }

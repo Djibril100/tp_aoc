@@ -1,4 +1,4 @@
-package org.example.strategy;
+package fr.istic.aoc.strategy;
 
 public class DiffusionAtomique {
 }

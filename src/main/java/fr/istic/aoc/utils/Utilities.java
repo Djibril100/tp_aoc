@@ -1,4 +1,4 @@
-package org.example.utils;
+package fr.istic.aoc.utils;
 
 public class Utilities {
 }

@@ -1,4 +1,4 @@
-package org.example.mi;
+package fr.istic.aoc.mi;
 
 public class Update {
 }

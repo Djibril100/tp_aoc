@@ -1,4 +1,4 @@
-package org.example;
+package fr.istic.aoc;
 
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
