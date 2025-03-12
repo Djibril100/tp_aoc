@@ -18,7 +18,6 @@ public interface AlgoDiffusion {
     /**
      * Exécute l'algorithme de diffusion.
      * 
-     * @pre La méthode {@code configure(Capteur capteur)} doit avoir été appelée auparavant.
      */
     void execute();
 }

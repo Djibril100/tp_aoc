@@ -14,7 +14,7 @@ public interface ObservateurDeCapteur{
     /**
      * set canal comme sujet courant
      *
-     * @param canal
+     * @param canal : sujet courrant
      * */
     void setCapteur(CapteurAsync canal);
 

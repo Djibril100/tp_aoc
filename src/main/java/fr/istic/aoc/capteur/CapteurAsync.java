@@ -5,7 +5,6 @@ import java.util.concurrent.Future;
 public interface CapteurAsync {
 
     /**
-     * @param capteur: origine de la valeur produite
      * @return la dernière valeur produite par le capteur
      * */
     Future<Integer> getValue();

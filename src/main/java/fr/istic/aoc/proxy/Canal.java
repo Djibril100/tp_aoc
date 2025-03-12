@@ -73,7 +73,7 @@ public class Canal implements CapteurAsync, ObservateurDeCapteurAsync {
      */
     @Override
     public Future<Integer> getValue() {
-        return scheduler.schedule(new fr.istic.aoc.MI.GetValue(this), random.nextInt(1), TimeUnit.MILLISECONDS);
+        return scheduler.schedule(new fr.istic.aoc.mi.GetValue(this), random.nextInt(1), TimeUnit.MILLISECONDS);
     }
     
     /**

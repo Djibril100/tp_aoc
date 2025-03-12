@@ -1,4 +1,4 @@
-package fr.istic.aoc.MI;
+package fr.istic.aoc.mi;
 
 import java.util.concurrent.Callable;
 import fr.istic.aoc.capteur.CapteurAsync;
